@@ -1,5 +1,5 @@
 ## Intro
-When creating a widget that is supposed to be used multiple times, or shared with other people, it is often useful to provide configuration options so that it can be tweaked to their specific needs (think: providing Google Analytics key, a link to a YouTube video/profile etc.).
+When creating a widget that is supposed to be used multiple times, or shared with other people, it is often useful to provide configuration options so that it can be tweaked to their specific needs (think: providing Google Analytics key, a link to a YouTube video/profile, etc.).
 
 Here is what that might look like:
 
@@ -49,3 +49,18 @@ You can see a minimal structure example above. For the full list of options, che
 | inputType | One of HTML5 input types | **string** - text, number, date, color... | text | No |
 | size| Width of the field. Use smaller sizes for smaller expected inputs | **string** - small, medium, large | large | No |
 | required | Used to make the field required for filling out before a widget instance can be added | **boolean** - true, false | false | No |
+
+## Accessing widget settings from within your widget
+It is recommended to wait for a `GlitterReady` event before initializing your widget, at which point you can access settings data from within your widget:
+
+```js
+window.addEventListener('GlitterReady', e => {
+  // Settings are now available under e.detail.settings 
+  console.log(e.detail.settings);
+  // Object
+  //   age: "0"
+  //   firstName: "Glitter"
+});
+```
+
+Default widget boilerplate generated when creating new widgets already includes React/Vue examples.
